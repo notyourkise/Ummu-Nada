@@ -5,13 +5,14 @@ import dynamic from "next/dynamic";
 import ParallaxSection from "@/components/ParallaxSection";
 import BackToTop from "@/components/BackToTop";
 import LazyMap from "@/components/LazyMap";
+import AI from "@/components/AI";
 
 // Dynamically import heavier interactive components to keep initial
 // server/client bundle small. These components will load only on the
 // client, reducing initial JS sent to desktop users and improving
 // Lighthouse/Performance metrics.
 const HeroCarousel = dynamic(() => import("@/components/HeroCarousel"), {
-  ssr: false,
+  // ssr: false,
   loading: () => (
     <div className="w-full h-full bg-[#f3f4f6] rounded-2xl animate-pulse" />
   ),
@@ -19,13 +20,16 @@ const HeroCarousel = dynamic(() => import("@/components/HeroCarousel"), {
 
 const ProfitCalculator = dynamic(
   () => import("@/components/ProfitCalculator"),
-  { ssr: false, loading: () => <div className="h-12" /> }
+  { 
+    // ssr: false,
+    loading: () => <div className="h-12" /> }
 );
 
 export default function Home() {
   return (
     <main>
       {/* Hero - Style dengan Cosmos Blue background */}
+      <AI></AI>
       <section
         id="hero"
         className="relative pt-28 sm:pt-24 lg:pt-24 pb-12 sm:pb-16 bg-gradient-to-br from-[#003049] via-[#003049] to-[#004060]"
